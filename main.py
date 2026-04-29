@@ -35,6 +35,7 @@ while True:
     raw_data = client_address.recv(1024)
 
     request = parse_request(raw_data)
+    print(request["method"], request["path"])
     response = router_handler(request)
     client_address.sendall(response)
 

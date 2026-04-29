@@ -32,7 +32,7 @@ def build_response(status_code, extra_headers, body):
     
     headers["Content-Length"] = len(body_string.encode("utf-8"))
 
-    for key, value in extra_headers:
+    for key, value in extra_headers.items():
         headers[key] = value
 
 
@@ -41,7 +41,7 @@ def build_response(status_code, extra_headers, body):
 
     header_line = []
 
-    for key, value in headers:
+    for key, value in headers.items():
         header_line.append(str(key) + ": " + str(value))
 
     headers_block = "\r\n".join(header_line)
